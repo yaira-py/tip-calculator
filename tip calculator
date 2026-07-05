@@ -1,0 +1,29 @@
+class TipCal:
+    def __init__(self,bill_amount,tip_percentage,num_people):
+        self.bill_amount=bill_amount
+        self.tip_percentage=tip_percentage
+        self.num_people=num_people
+
+    def multiplie(self):
+        total=self.bill_amount*self.tip_percentage/100
+        return total
+    def split_amount(self):
+        finall_bill=self.bill_amount+self.multiplie()
+        per_share=finall_bill/self.num_people
+        return per_share
+    
+
+print('---Welcome to tip calculator---')
+try:
+   user_bill=float(input('Enter ur bill amount: '))
+   user_tip=float(input('Enter ur tip: '))
+   user_people=int(input('Enter number of people: '))
+
+except ValueError:
+    print('please enter whole numbers only')
+
+my_cal=TipCal(user_bill,user_tip,user_people)
+print('---Tip amount---')
+print(my_cal.multiplie())
+print('---Amount per person---\n')
+print(my_cal.split_amount())
